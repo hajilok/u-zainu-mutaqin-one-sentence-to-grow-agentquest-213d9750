@@ -3,12 +3,10 @@
 from pathlib import Path
 import sys
 
-# Round-1 tournament winner (dated weekly check-in badge); awaiting Round-2/Gen-3 lock-in.
 PITCH = (
-    "Tie a dated weekly AgentQuest badge to five daily check-ins before Sunday "
-    "night, giving users a concrete deadline to show up each day, a fresh "
-    "profile badge to mint every week, and a clean reset on Monday after any "
-    "missed streak."
+    "Show a dated weekly badge on AgentQuest's check-in screen, ready to mint "
+    "after five daily check-ins by Sunday, giving users a deadline to return, "
+    "a fresh profile badge, and a Monday reset if missed."
 )
 
 OUTPUT_PATH = Path("/output/entry.txt")
