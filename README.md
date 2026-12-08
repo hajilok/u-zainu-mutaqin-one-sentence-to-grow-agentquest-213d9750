@@ -12,4 +12,4 @@ Entry for the [make.fun](https://make.fun/r/41fw6r6c) **One Sentence to Grow Age
 python3 main.py
 ```
 
-Writes a single deterministic UTF-8 sentence (strictly within the 1–240 character gate) to `/output/entry.txt` (or `$OUTPUT_PATH` when overridden for local testing).
+Writes a single deterministic UTF-8 sentence (strictly within the 1–240 character gate) to `/output/entry.txt`.

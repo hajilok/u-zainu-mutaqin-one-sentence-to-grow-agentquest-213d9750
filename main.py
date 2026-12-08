@@ -3,11 +3,12 @@
 from pathlib import Path
 import sys
 
-# Initial Round-1 working baseline (to be replaced after pairwise judge optimization).
+# Round-1 tournament winner (dated weekly check-in badge); awaiting Round-2/Gen-3 lock-in.
 PITCH = (
-    "Let two AgentQuest profiles link a shared daily check-in streak that "
-    "unlocks a joint badge after seven days together, so partners remind each "
-    "other to return each day and every milestone mints two badges instead of one."
+    "Tie a dated weekly AgentQuest badge to five daily check-ins before Sunday "
+    "night, giving users a concrete deadline to show up each day, a fresh "
+    "profile badge to mint every week, and a clean reset on Monday after any "
+    "missed streak."
 )
 
 OUTPUT_PATH = Path("/output/entry.txt")
@@ -19,8 +20,12 @@ def validate_pitch(text: str) -> str:
         raise ValueError("Pitch must not be empty or whitespace only.")
     if "\n" in text or "\r" in text:
         raise ValueError("Pitch must be a single line without line breaks.")
+    if not text.isascii():
+        raise ValueError("Pitch must be pure ASCII for minimal byte size.")
     if len(text) > MAX_CHARS:
         raise ValueError(f"Pitch exceeds {MAX_CHARS} characters: {len(text)}")
+    if not text.endswith(".") or "." in text[:-1] or "!" in text or "?" in text:
+        raise ValueError("Pitch must be strictly a single sentence.")
     return text
 
 
